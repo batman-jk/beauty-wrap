@@ -8,15 +8,33 @@ import { Product, formatINR } from "@/data/products";
 import { useCartStore } from "@/store/useCartStore";
 import { useWishlistStore } from "@/store/useWishlistStore";
 import { useToastStore } from "@/store/useToastStore";
+import { CardAspectRatio, useSiteSettings } from "@/context/SiteSettingsContext";
 
 interface ProductCardProps {
   product: Product;
   priority?: boolean;
+  aspectRatio?: CardAspectRatio;
 }
 
-export default function ProductCard({ product, priority = false }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  priority = false,
+  aspectRatio,
+}: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
+
+  const { settings } = useSiteSettings();
+  const effectiveRatio = aspectRatio || settings?.cardAspectRatio || "square";
+
+  const ratioClass =
+    effectiveRatio === "portrait"
+      ? "aspect-[4/5]"
+      : effectiveRatio === "tall"
+      ? "aspect-[3/4]"
+      : effectiveRatio === "classic"
+      ? "aspect-[2/3]"
+      : "aspect-square";
 
   const { addItem } = useCartStore();
   const { isInWishlist, toggleWishlist } = useWishlistStore();
@@ -55,7 +73,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image Container with Hover Swap */}
-      <div className="relative aspect-square w-full overflow-hidden bg-[#EBD3BE]/30">
+      <div className={`relative ${ratioClass} w-full overflow-hidden bg-[#EBD3BE]/30`}>
         <Link href={`/product/${product.slug}`} className="block w-full h-full">
           {/* Primary Image */}
           <Image

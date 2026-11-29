@@ -3,10 +3,29 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Shield, Gem, Award } from "lucide-react";
+import { ArrowRight, Sparkles, Award } from "lucide-react";
 import { motion } from "framer-motion";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 
 export default function HeroBanner() {
+  const { settings } = useSiteSettings();
+
+  const heroBadge = settings?.heroBadge || "Autumn Winter 2026 Atelier";
+  const heroTitle = settings?.heroTitle || "Quiet Luxury for the";
+  const heroHighlight = settings?.heroHighlight || "Modern Muse.";
+  const heroSubtitle =
+    settings?.heroSubtitle ||
+    "Sculpted in 18K gold vermeil, natural baroque pearls, and warm bronze tones. Designed to sit like liquid light against your skin, effortlessly transitioning from morning light to candlelit evenings.";
+  const heroImage =
+    settings?.heroImage ||
+    "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1000&auto=format&fit=crop";
+  const heroFloatingBadgeText =
+    settings?.heroFloatingBadgeText ||
+    "Hypoallergenic, water-safe coatings engineered for lifetime elegance.";
+  const heroCtaText = settings?.heroCtaText || "Shop The Collection";
+  const heroCtaLink = settings?.heroCtaLink || "/shop";
+  const heroSecondaryCtaText = settings?.heroSecondaryCtaText || "Discover Bridal & Festive";
+  const heroSecondaryCtaLink = settings?.heroSecondaryCtaLink || "/shop?category=Bridal+Sets";
   return (
     <section className="relative overflow-hidden bg-[#F6EDE3] pt-6 pb-16 sm:py-20 lg:py-24 border-b border-[#A9714B]/15">
       {/* Decorative ambient background glows */}
@@ -24,35 +43,35 @@ export default function HeroBanner() {
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBD3BE]/80 border border-[#A9714B]/20 text-[#7A4A2B] text-xs font-medium uppercase tracking-widest">
               <Sparkles className="w-3.5 h-3.5 text-[#C9A66B]" />
-              <span>Autumn Winter 2026 Atelier</span>
+              <span>{heroBadge}</span>
             </div>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#3A2416] font-light leading-[1.15] tracking-tight">
-              Quiet Luxury for the{" "}
+              {heroTitle}{" "}
               <span className="italic font-normal text-[#A9714B] block sm:inline">
-                Modern Muse.
+                {heroHighlight}
               </span>
             </h1>
 
             <p className="text-sm sm:text-base lg:text-lg text-[#3A2416]/75 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
-              Sculpted in 18K gold vermeil, natural baroque pearls, and warm bronze tones. Designed to sit like liquid light against your skin, effortlessly transitioning from morning light to candlelit evenings.
+              {heroSubtitle}
             </p>
 
             {/* CTAs */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
               <Link
-                href="/shop"
+                href={heroCtaLink}
                 className="w-full sm:w-auto btn-luxury px-8 py-3.5 rounded-full text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 shadow-lg hover:shadow-xl"
               >
-                <span>Shop The Collection</span>
+                <span>{heroCtaText}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
               <Link
-                href="/shop?category=Bridal+Sets"
+                href={heroSecondaryCtaLink}
                 className="w-full sm:w-auto btn-outline-luxury px-8 py-3.5 rounded-full text-xs uppercase tracking-widest font-semibold flex items-center justify-center hover:bg-[#EBD3BE]/50"
               >
-                Discover Bridal & Festive
+                {heroSecondaryCtaText}
               </Link>
             </div>
 
@@ -88,7 +107,7 @@ export default function HeroBanner() {
           >
             <div className="relative aspect-[4/5] sm:aspect-[3/4] w-full max-w-md mx-auto rounded-3xl overflow-hidden shadow-2xl border-4 border-[#EBD3BE]/80">
               <Image
-                src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1000&auto=format&fit=crop"
+                src={heroImage}
                 alt="Her Beauty Wrap Fine Jewelry on Skin"
                 fill
                 priority
@@ -107,7 +126,7 @@ export default function HeroBanner() {
                 </span>
               </div>
               <p className="text-xs text-[#3A2416] leading-tight">
-                Hypoallergenic, water-safe coatings engineered for lifetime elegance.
+                {heroFloatingBadgeText}
               </p>
             </div>
 

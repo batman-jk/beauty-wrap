@@ -245,6 +245,24 @@ export type Database = {
           }
         ];
       };
+      site_settings: {
+        Row: {
+          id: string;
+          settings: Json;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          settings: Json;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          settings?: Json;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;

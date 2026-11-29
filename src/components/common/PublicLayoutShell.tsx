@@ -10,6 +10,7 @@ import SearchOverlay from "@/components/common/SearchOverlay";
 import Footer from "@/components/common/Footer";
 import ToastContainer from "@/components/common/ToastContainer";
 import { ProductProvider } from "@/context/ProductContext";
+import { SiteSettingsProvider } from "@/context/SiteSettingsContext";
 
 export default function PublicLayoutShell({
   children,
@@ -21,22 +22,24 @@ export default function PublicLayoutShell({
 
   return (
     <ProductProvider>
-      {isAdmin ? (
-        // Dedicated, distraction-free Admin workspace
-        <main className="min-h-screen flex flex-col bg-[#F6EDE3]">{children}</main>
-      ) : (
-        // Public Storefront chrome
-        <>
-          <AnnouncementBar />
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <CartDrawer />
-          <SearchOverlay />
-          <MobileTabBar />
-        </>
-      )}
-      <ToastContainer />
+      <SiteSettingsProvider>
+        {isAdmin ? (
+          // Dedicated, distraction-free Admin workspace
+          <main className="min-h-screen flex flex-col bg-[#F6EDE3]">{children}</main>
+        ) : (
+          // Public Storefront chrome
+          <>
+            <AnnouncementBar />
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <CartDrawer />
+            <SearchOverlay />
+            <MobileTabBar />
+          </>
+        )}
+        <ToastContainer />
+      </SiteSettingsProvider>
     </ProductProvider>
   );
 }

@@ -15,6 +15,8 @@ import {
   Image as ImageIcon,
   CheckCircle2,
   AlertCircle,
+  Gem,
+  Palette,
 } from "lucide-react";
 import { formatINR } from "@/data/products";
 import { useToastStore } from "@/store/useToastStore";
@@ -26,6 +28,7 @@ import {
 } from "@/lib/supabase/services";
 import AdminProductModal from "./AdminProductModal";
 import DeleteConfirmModal from "./DeleteConfirmModal";
+import AdminHomepageCustomizer from "./AdminHomepageCustomizer";
 
 interface AdminDashboardProps {
   userEmail?: string;
@@ -39,6 +42,7 @@ export default function AdminDashboard({ userEmail, onLogout }: AdminDashboardPr
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
+  const [adminSection, setAdminSection] = useState<"products" | "customizer">("products");
 
   // Modal states
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -227,20 +231,53 @@ export default function AdminDashboard({ userEmail, onLogout }: AdminDashboardPr
 
       {/* Main Container */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
-        {/* Big Tap-Friendly "+ Add Product" Button */}
-        <div>
+        {/* Top Workspace Mode Toggle */}
+        <div className="flex p-1.5 rounded-2xl bg-white/70 border border-[#A9714B]/20 shadow-xs">
           <button
             type="button"
-            onClick={() => {
-              setEditingProduct(null);
-              setIsModalOpen(true);
-            }}
-            className="w-full btn-luxury py-4 px-6 rounded-2xl text-xs sm:text-sm uppercase tracking-widest font-semibold flex items-center justify-center gap-2.5 shadow-lg active:scale-[0.99] transition-all min-h-[52px]"
+            onClick={() => setAdminSection("products")}
+            className={`flex-1 py-3 px-4 rounded-xl text-xs uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2 ${
+              adminSection === "products"
+                ? "bg-[#3A2416] text-[#F6EDE3] shadow-md"
+                : "text-[#3A2416]/75 hover:text-[#3A2416] hover:bg-white/60"
+            }`}
           >
-            <Plus className="w-5 h-5 stroke-[2.5]" />
-            <span>Add New Jewelry Piece</span>
+            <Gem className="w-4 h-4 text-[#C9A66B]" />
+            <span>Product Inventory ({products.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setAdminSection("customizer")}
+            className={`flex-1 py-3 px-4 rounded-xl text-xs uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2 ${
+              adminSection === "customizer"
+                ? "bg-[#3A2416] text-[#F6EDE3] shadow-md"
+                : "text-[#3A2416]/75 hover:text-[#3A2416] hover:bg-white/60"
+            }`}
+          >
+            <Palette className="w-4 h-4 text-[#A9714B]" />
+            <span>Homepage & Hero Studio</span>
           </button>
         </div>
+
+        {adminSection === "customizer" ? (
+          <AdminHomepageCustomizer />
+        ) : (
+          <>
+            {/* Big Tap-Friendly "+ Add Product" Button */}
+            <div>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingProduct(null);
+                  setIsModalOpen(true);
+                }}
+                className="w-full btn-luxury py-4 px-6 rounded-2xl text-xs sm:text-sm uppercase tracking-widest font-semibold flex items-center justify-center gap-2.5 shadow-lg active:scale-[0.99] transition-all min-h-[52px]"
+              >
+                <Plus className="w-5 h-5 stroke-[2.5]" />
+                <span>Add New Jewelry Piece</span>
+              </button>
+            </div>
 
         {/* Stats Row */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -485,6 +522,8 @@ export default function AdminDashboard({ userEmail, onLogout }: AdminDashboardPr
               );
             })}
           </div>
+        )}
+          </>
         )}
       </div>
 

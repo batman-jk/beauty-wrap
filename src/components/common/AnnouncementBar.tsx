@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from "react";
 import { Sparkles, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 
-const ANNOUNCEMENTS = [
+const DEFAULT_ANNOUNCEMENTS = [
   "Complimentary insured shipping on all orders over ₹1,999",
   "Use code HERLUXE at checkout for 10% off your first indulgence",
   "Handcrafted in 18K Gold Vermeil & Natural Baroque Pearls",
@@ -12,14 +13,23 @@ const ANNOUNCEMENTS = [
 ];
 
 export default function AnnouncementBar() {
+  const { settings } = useSiteSettings();
   const [index, setIndex] = useState(0);
+
+  const announcements = settings?.announcementText
+    ? [settings.announcementText, ...DEFAULT_ANNOUNCEMENTS]
+    : DEFAULT_ANNOUNCEMENTS;
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % ANNOUNCEMENTS.length);
+      setIndex((prev) => (prev + 1) % announcements.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, []);
+  }, [announcements.length]);
+
+  if (settings?.announcementActive === false) {
+    return null;
+  }
 
   return (
     <div className="bg-[#3A2416] text-[#EBD3BE] text-xs tracking-widest uppercase font-light py-2 px-4 relative z-40 border-b border-[#7A4A2B]/40">
@@ -32,7 +42,7 @@ export default function AnnouncementBar() {
         <div className="flex-1 text-center truncate transition-all duration-500 font-sans tracking-wide">
           <span className="inline-flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C9A66B] animate-ping" />
-            {ANNOUNCEMENTS[index]}
+            {announcements[index]}
           </span>
         </div>
 

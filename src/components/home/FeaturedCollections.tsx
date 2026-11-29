@@ -5,23 +5,37 @@ import Link from "next/link";
 import ProductCard from "@/components/product/ProductCard";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useLiveProducts } from "@/context/ProductContext";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 
 type TabType = "bestsellers" | "newArrivals" | "bridal";
 
 export default function FeaturedCollections() {
   const [activeTab, setActiveTab] = useState<TabType>("bestsellers");
   const { products } = useLiveProducts();
+  const { settings } = useSiteSettings();
 
-  const bestsellers = products.filter((p) => p.isBestseller).slice(0, 4);
-  const newArrivals = products.filter((p) => p.isNewArrival).slice(0, 4);
-  const bridal = products.filter((p) => p.category === "Bridal Sets" || p.occasion === "Bridal & Wedding").slice(0, 4);
+  const cardsCount = settings?.homeCardsCount || 4;
+  const gridCols = settings?.homeGridCols || 4;
+
+  const bestsellers = products.filter((p) => p.isBestseller).slice(0, cardsCount);
+  const newArrivals = products.filter((p) => p.isNewArrival).slice(0, cardsCount);
+  const bridal = products
+    .filter((p) => p.category === "Bridal Sets" || p.occasion === "Bridal & Wedding")
+    .slice(0, cardsCount);
 
   const displayProducts =
     activeTab === "bestsellers"
-      ? (bestsellers.length > 0 ? bestsellers : products.slice(0, 4))
+      ? (bestsellers.length > 0 ? bestsellers : products.slice(0, cardsCount))
       : activeTab === "newArrivals"
-      ? (newArrivals.length > 0 ? newArrivals : products.slice(0, 4))
-      : (bridal.length > 0 ? bridal : products.slice(0, 4));
+      ? (newArrivals.length > 0 ? newArrivals : products.slice(0, cardsCount))
+      : (bridal.length > 0 ? bridal : products.slice(0, cardsCount));
+
+  const gridClass =
+    gridCols === 2
+      ? "grid grid-cols-2 gap-4 sm:gap-8"
+      : gridCols === 3
+      ? "grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6"
+      : "grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6";
 
   return (
     <section className="py-16 sm:py-20 bg-[#F6EDE3]/60 border-b border-[#A9714B]/15">
@@ -74,9 +88,13 @@ export default function FeaturedCollections() {
         </div>
 
         {/* Product Cards Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
+        <div className={gridClass}>
           {displayProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              aspectRatio={settings?.cardAspectRatio}
+            />
           ))}
         </div>
 
